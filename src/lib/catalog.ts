@@ -27,6 +27,7 @@ const toStoreProduct = (w: CatalogWork): StoreProduct => {
 const newestFirst = (a: CatalogWork, b: CatalogWork) => b.added.localeCompare(a.added);
 
 export const getProducts = (opts?: {
+  featuredOnly?: boolean;
   category?: number | string | null;
   perPage?: number;
   page?: number;
@@ -37,6 +38,7 @@ export const getProducts = (opts?: {
 
   return [...works]
     .filter((w) => (cat == null ? true : w.categoryId === cat))
+    .filter((w) => (opts?.featuredOnly ? w.featured : true))
     .sort(newestFirst)
     .slice((page - 1) * perPage, page * perPage)
     .map(toStoreProduct);

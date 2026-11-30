@@ -11,9 +11,10 @@ import FollowSection from "@/components/sections/FollowSection";
 import ContactSection from "@/components/sections/ContactSection";
 import { PATHS } from "@/config/paths";
 import { SHOP_ENABLED } from "@/config/features";
+import { CONTACT } from "@/config/contact";
 
 const HomePage = () => {
-  const products = getProducts({ perPage: 12 }).map(mapStoreToLite);
+  const products = getProducts({ featuredOnly: true, perPage: 9 }).map(mapStoreToLite);
 
   return (
     <>
@@ -30,7 +31,7 @@ const HomePage = () => {
           }}
         >
           <Typography variant="h2">
-            {SHOP_ENABLED ? "Polecane" : "Moje prace"}
+            {SHOP_ENABLED ? "Polecane" : "Wybrane prace"}
           </Typography>
           {SHOP_ENABLED && (
             <Button variant="text" color="primary" href={PATHS.shop}>
@@ -39,6 +40,20 @@ const HomePage = () => {
           )}
         </Box>
         <ProductGrid products={products} />
+        {!SHOP_ENABLED && (
+          <Box sx={{ mt: { xs: 5, md: 6 }, textAlign: "center" }}>
+            <Button
+              variant="outlined"
+              color="primary"
+              size="large"
+              href={CONTACT.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Więcej prac na Instagramie
+            </Button>
+          </Box>
+        )}
       </Container>
       <AboutSection />
       <ProcessSection />

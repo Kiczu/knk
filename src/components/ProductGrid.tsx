@@ -42,7 +42,7 @@ const WorkCard = ({ product }: { product: UiProduct }) => {
               src={product.image}
               alt={product.title}
               fill
-              sizes="(min-width: 900px) 25vw, 50vw"
+              sizes="(min-width: 900px) 33vw, 50vw"
               style={{ objectFit: "cover", transition: "transform .5s ease" }}
             />
           )}
@@ -52,7 +52,7 @@ const WorkCard = ({ product }: { product: UiProduct }) => {
               src={product.hoverImage}
               alt=""
               fill
-              sizes="(min-width: 900px) 25vw, 50vw"
+              sizes="(min-width: 900px) 33vw, 50vw"
               style={{
                 objectFit: "cover",
                 opacity: 0,
@@ -62,7 +62,7 @@ const WorkCard = ({ product }: { product: UiProduct }) => {
           )}
         </Box>
         <Box sx={{ mt: 1.5 }}>
-          {product.category && (
+          {SHOP_ENABLED && product.category && (
             <Typography
               variant="caption"
               color="secondary.main"
@@ -111,7 +111,7 @@ const WorkCard = ({ product }: { product: UiProduct }) => {
 const ProductGrid = ({ products }: { products: UiProduct[] }) => (
   <Grid container spacing={{ xs: 2, md: 3 }} rowSpacing={{ xs: 4, md: 5 }}>
     {products.map((p) => (
-      <Grid key={p.id} size={{ xs: 6, md: 3 }}>
+      <Grid key={p.id} size={{ xs: 6, md: SHOP_ENABLED ? 3 : 4 }}>
         <WorkCard product={p} />
       </Grid>
     ))}
