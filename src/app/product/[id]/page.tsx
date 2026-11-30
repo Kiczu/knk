@@ -3,15 +3,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@mui/material";
 import ProductPage from "@/components/ProductPage";
-import { mapStoreToProductDetails, storeFetch } from "@/lib/api/woo";
-import type { StoreProduct } from "@/types/shop";
+import { mapStoreToProductDetails } from "@/lib/api/woo";
+import { getProduct as getCatalogProduct, getProducts } from "@/lib/catalog";
 import { SITE } from "@/config/site";
 
 type Params = { params: Promise<{ id: string }> };
 
-const getProduct = cache((id: string) =>
-  storeFetch<StoreProduct>(`/products/${id}`).catch(() => null),
-);
+const getProduct = cache((id: string) => getCatalogProduct(id));
+
+export const generateStaticParams = () =>
+  getProducts().map((p) => ({ id: String(p.id) }));
 
 const toPlainText = (html = "") =>
   html

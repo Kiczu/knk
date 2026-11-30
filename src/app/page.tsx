@@ -1,6 +1,7 @@
 import { Box, Button, Container, Typography } from "@mui/material";
 import Hero from "@/components/Hero";
-import { mapStoreToLite, storeFetch } from "@/lib/api/woo";
+import { mapStoreToLite } from "@/lib/api/woo";
+import { getProducts } from "@/lib/catalog";
 import { InstagramFeed } from "@/components/instagram";
 import ProductGrid from "@/components/ProductGrid";
 import AboutSection from "@/components/sections/AboutSection";
@@ -8,15 +9,11 @@ import ProcessSection from "@/components/sections/ProcessSection";
 import CareSection from "@/components/sections/CareSection";
 import FollowSection from "@/components/sections/FollowSection";
 import ContactSection from "@/components/sections/ContactSection";
-import type { StoreProduct } from "@/types/shop";
 import { PATHS } from "@/config/paths";
 import { SHOP_ENABLED } from "@/config/features";
 
-const HomePage = async () => {
-  const list = await storeFetch<StoreProduct[]>(
-    `/products?status=publish&per_page=12&page=1`,
-  );
-  const products = list.map(mapStoreToLite);
+const HomePage = () => {
+  const products = getProducts({ perPage: 12 }).map(mapStoreToLite);
 
   return (
     <>
