@@ -47,7 +47,6 @@ export const works: CatalogWork[] = [
     images: ["/assets/products/patera-jablko.jpeg", "/assets/products/patera-jablko-2.jpeg"],
     description: "Ręcznie robiona patera ceramiczna.",
     added: "2026-11-02",
-    featured: true,
   },
   {
     id: 3,
@@ -109,7 +108,6 @@ export const works: CatalogWork[] = [
     categoryId: 5,
     images: ["/assets/works/lampiony-i-skrzat.webp"],
     added: "2026-11-27",
-    featured: true,
   },
   {
     id: 10,
@@ -133,7 +131,6 @@ export const works: CatalogWork[] = [
     categoryId: 3,
     images: ["/assets/works/postac-z-miskami.webp"],
     added: "2026-11-27",
-    featured: true,
   },
   {
     id: 13,

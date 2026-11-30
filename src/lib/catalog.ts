@@ -51,3 +51,23 @@ export const getProduct = (id: number | string): StoreProduct | null => {
 
 export const getCategories = (): StoreCategory[] =>
   categories.map((c) => ({ ...c, count: works.filter((w) => w.categoryId === c.id).length }));
+
+export type FeaturedWork = {
+  id: number;
+  name: string;
+  category?: string;
+  images: string[];
+};
+
+/** Prace oznaczone `featured` do sekcji na stronie głównej (max 6, od najnowszych). */
+export const getFeaturedWorks = (limit = 6): FeaturedWork[] =>
+  works
+    .filter((w) => w.featured)
+    .sort((a, b) => b.added.localeCompare(a.added))
+    .slice(0, limit)
+    .map((w) => ({
+      id: w.id,
+      name: w.name,
+      category: categories.find((c) => c.id === w.categoryId)?.name,
+      images: w.images,
+    }));

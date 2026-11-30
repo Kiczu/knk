@@ -1,9 +1,10 @@
 import { Box, Button, Container, Typography } from "@mui/material";
 import Hero from "@/components/Hero";
 import { mapStoreToLite } from "@/lib/api/woo";
-import { getProducts } from "@/lib/catalog";
+import { getFeaturedWorks, getProducts } from "@/lib/catalog";
 import { InstagramFeed } from "@/components/instagram";
 import ProductGrid from "@/components/ProductGrid";
+import FeaturedWorks from "@/components/FeaturedWorks";
 import AboutSection from "@/components/sections/AboutSection";
 import ProcessSection from "@/components/sections/ProcessSection";
 import CareSection from "@/components/sections/CareSection";
@@ -14,7 +15,8 @@ import { SHOP_ENABLED } from "@/config/features";
 import { CONTACT } from "@/config/contact";
 
 const HomePage = () => {
-  const products = getProducts({ featuredOnly: true, perPage: 9 }).map(mapStoreToLite);
+  const products = SHOP_ENABLED ? getProducts({ perPage: 8 }).map(mapStoreToLite) : [];
+  const featured = getFeaturedWorks(6);
 
   return (
     <>
@@ -39,7 +41,7 @@ const HomePage = () => {
             </Button>
           )}
         </Box>
-        <ProductGrid products={products} />
+        {SHOP_ENABLED ? <ProductGrid products={products} /> : <FeaturedWorks works={featured} />}
         {!SHOP_ENABLED && (
           <Box sx={{ mt: { xs: 5, md: 6 }, textAlign: "center" }}>
             <Button
