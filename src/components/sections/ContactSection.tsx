@@ -30,7 +30,10 @@ const ContactSection = () => {
   ];
 
   return (
-    <Box id="kontakt" sx={{ py: { xs: 8, md: 12 }, scrollMarginTop: 96 }}>
+    <Box
+      id="kontakt"
+      sx={{ pt: "20px", pb: { xs: 8, md: 12 }, scrollMarginTop: 96 }}
+    >
       <Container maxWidth="lg">
         <Typography variant="overline" color="secondary.main">
           Kontakt
