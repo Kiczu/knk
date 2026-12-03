@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server";
+import { getProducts } from "@/lib/catalog";
 
 export const GET = async (req: Request) => {
-    const base = process.env.WP_URL!;
-    const url = new URL(req.url);
-    const res = await fetch(`${base.replace(/\/$/, "")}/wp-json/wc/store/v1/products${url.search}`, {
-        headers: { Accept: "application/json" },
-        // cache: "no-store"
+    const params = new URL(req.url).searchParams;
+    const products = getProducts({
+        category: params.get("category"),
+        perPage: Number(params.get("per_page") ?? 100),
+        page: Number(params.get("page") ?? 1),
     });
-    const text = await res.text();
-    try { return NextResponse.json(JSON.parse(text), { status: res.status }); }
-    catch { return new NextResponse(text, { status: res.status }); }
-}
+    return NextResponse.json(products);
+};
