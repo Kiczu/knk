@@ -5,6 +5,7 @@ import {
   AccordionSummary,
   Box,
   Container,
+  Grid,
   Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -43,23 +44,33 @@ const CareSection = () => (
       scrollMarginTop: 96,
     }}
   >
-    <Container maxWidth="md">
-      <Typography variant="overline" color="secondary.main">
-        Pielęgnacja
-      </Typography>
-      <Typography variant="h2" sx={{ mt: 1, mb: 4 }}>
-        Jak dbać o ceramikę
-      </Typography>
-      {FAQ.map((item) => (
-        <Accordion key={item.q} disableGutters elevation={0}>
-          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography fontWeight={600}>{item.q}</Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            <Typography color="text.secondary">{item.a}</Typography>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+    <Container maxWidth="lg">
+      <Grid container spacing={{ xs: 4, md: 8 }}>
+        <Grid size={{ xs: 12, md: 4 }}>
+          <Typography variant="overline" color="secondary.main">
+            Pielęgnacja
+          </Typography>
+          <Typography variant="h2" sx={{ mt: 1, mb: 2 }}>
+            Jak dbać o ceramikę
+          </Typography>
+          <Typography sx={{ color: "text.secondary" }}>
+            Najczęstsze pytania o to, jak używać i dbać o ręcznie robioną
+            ceramikę.
+          </Typography>
+        </Grid>
+        <Grid size={{ xs: 12, md: 8 }}>
+          {FAQ.map((item) => (
+            <Accordion key={item.q} disableGutters elevation={0}>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography fontWeight={600}>{item.q}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Typography color="text.secondary">{item.a}</Typography>
+              </AccordionDetails>
+            </Accordion>
+          ))}
+        </Grid>
+      </Grid>
     </Container>
   </Box>
 );

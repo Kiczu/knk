@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Providers from "./Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingSocial from "@/components/FloatingSocial";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           <Navbar />
           {children}
           <Footer />
+          <FloatingSocial />
         </Providers>
       </body>
     </html>
