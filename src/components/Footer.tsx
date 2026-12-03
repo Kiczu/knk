@@ -51,6 +51,7 @@ const COLUMNS: FooterColumn[] = SHOP_ENABLED
         links: [
           { label: "__email__", href: "__email__" },
           { label: "Instagram", href: CONTACT.instagram },
+          { label: "Facebook", href: CONTACT.facebook },
         ],
       },
     ];
