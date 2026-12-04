@@ -36,7 +36,7 @@ const FollowSection = () => {
           }}
         >
           <Button
-            variant="contained"
+            variant="outlined"
             size="large"
             startIcon={<InstagramIcon />}
             href={CONTACT.instagram}
@@ -44,9 +44,13 @@ const FollowSection = () => {
             rel="noopener"
             sx={{
               width: { xs: "100%", sm: 220 },
-              bgcolor: "#FFF",
-              color: "primary.main",
-              "&:hover": { bgcolor: "#F5F2EB", color: "primary.main" },
+              color: "#FFF",
+              borderColor: "#FFF",
+              "&:hover": {
+                borderColor: "#FFF",
+                bgcolor: "#FFF",
+                color: "primary.main",
+              },
             }}
           >
             Obserwuj
