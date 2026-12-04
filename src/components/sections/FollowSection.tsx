@@ -46,7 +46,7 @@ const FollowSection = () => {
               width: { xs: "100%", sm: 220 },
               bgcolor: "#FFF",
               color: "primary.main",
-              "&:hover": { bgcolor: "#F5F2EB" },
+              "&:hover": { bgcolor: "#A9A17A", color: "#2F2F2F" },
             }}
           >
             Obserwuj
@@ -60,7 +60,11 @@ const FollowSection = () => {
               width: { xs: "100%", sm: 220 },
               color: "#FFF",
               borderColor: "#FFF",
-              "&:hover": { borderColor: "#FFF" },
+              "&:hover": {
+                borderColor: "#FFF",
+                bgcolor: "#FFF",
+                color: "primary.main",
+              },
             }}
           >
             Napisz do mnie
