@@ -26,7 +26,7 @@ const InstagramFeed = ({ title = "Na Instagramie" }: Props) => {
   const skeletonCount = cols * 3;
 
   return (
-    <Box component="section" sx={{ pt: { xs: 8, md: 12 }, pb: 0 }}>
+    <Box component="section" sx={{ pt: { xs: 8, md: 12 }, pb: "20px" }}>
       <Typography variant="h2" sx={{ mb: 3 }}>
         {title}
       </Typography>

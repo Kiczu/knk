@@ -43,6 +43,7 @@ const FollowSection = () => {
             target="_blank"
             rel="noopener"
             sx={{
+              width: { xs: "100%", sm: 220 },
               bgcolor: "#FFF",
               color: "primary.main",
               "&:hover": { bgcolor: "#F5F2EB" },
@@ -56,6 +57,7 @@ const FollowSection = () => {
             startIcon={<MailOutlineIcon />}
             href={mail.href}
             sx={{
+              width: { xs: "100%", sm: 220 },
               color: "#FFF",
               borderColor: "#FFF",
               "&:hover": { borderColor: "#FFF" },
