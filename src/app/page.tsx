@@ -61,7 +61,7 @@ const HomePage = () => {
       <ProcessSection />
       <CareSection />
       <FollowSection />
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
+      <Container maxWidth="lg">
         <InstagramFeed title="Na Instagramie" />
       </Container>
       <ContactSection />

@@ -10,6 +10,7 @@ import {
 import { SHOP_ENABLED } from "@/config/features";
 import { PATHS } from "@/config/paths";
 import { CONTACT } from "@/config/contact";
+import { useEmail } from "@/lib/useEmail";
 
 type FooterColumn = {
   title: string;
@@ -48,76 +49,80 @@ const COLUMNS: FooterColumn[] = SHOP_ENABLED
       {
         title: "Kontakt",
         links: [
-          { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
+          { label: "__email__", href: "__email__" },
           { label: "Instagram", href: CONTACT.instagram },
+          { label: "Facebook", href: CONTACT.facebook },
         ],
       },
     ];
 
-const Footer = () => (
-  <Box
-    component="footer"
-    sx={{
-      mt: 8,
-      py: 6,
-      borderTop: "1px solid",
-      borderColor: "divider",
-      backgroundColor: "#F7F4EE",
-    }}
-  >
-    <Container maxWidth="lg">
-      <Grid container spacing={4}>
-        <Grid
-          size={{
-            xs: 12,
-            md: 6,
-          }}
-        >
-          <Typography
-            variant="h6"
-            sx={{ fontWeight: 700, textTransform: "uppercase" }}
-          >
-            Kobieta na kole
-          </Typography>
-          <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
-            Współczesna ceramika użytkowa inspirowana naturą i tradycją
-            rzemiosła.
-          </Typography>
-        </Grid>
-        {COLUMNS.map((col) => (
+const Footer = () => {
+  const mail = useEmail();
+  return (
+    <Box
+      component="footer"
+      sx={{
+        mt: 8,
+        py: 6,
+        borderTop: "1px solid",
+        borderColor: "divider",
+        backgroundColor: "#F7F4EE",
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={4}>
           <Grid
-            key={col.title}
             size={{
-              xs: 6,
-              md: 3,
+              xs: 12,
+              md: 6,
             }}
           >
-            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              {col.title}
-            </Typography>
-            <Box
-              sx={{ display: "flex", flexDirection: "column", gap: 1, mt: 1 }}
+            <Typography
+              variant="h6"
+              sx={{ fontWeight: 700, textTransform: "uppercase" }}
             >
-              {col.links.map((l) => (
-                <MUILink
-                  key={l.label}
-                  underline="hover"
-                  href={l.href}
-                  sx={{ wordBreak: "break-word" }}
-                >
-                  {l.label}
-                </MUILink>
-              ))}
-            </Box>
+              Kobieta na kole
+            </Typography>
+            <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
+              Współczesna ceramika użytkowa inspirowana naturą i tradycją
+              rzemiosła.
+            </Typography>
           </Grid>
-        ))}
-      </Grid>
-      <Divider sx={{ my: 3 }} />
-      <Typography variant="caption" color="text.secondary">
-        © {new Date().getFullYear()} Kobieta na kole. Wszelkie prawa
-        zastrzeżone.
-      </Typography>
-    </Container>
-  </Box>
-);
+          {COLUMNS.map((col) => (
+            <Grid
+              key={col.title}
+              size={{
+                xs: 6,
+                md: 3,
+              }}
+            >
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                {col.title}
+              </Typography>
+              <Box
+                sx={{ display: "flex", flexDirection: "column", gap: 1, mt: 1 }}
+              >
+                {col.links.map((l) => (
+                  <MUILink
+                    key={l.label}
+                    underline="hover"
+                    href={l.href === "__email__" ? mail.href : l.href}
+                    sx={{ wordBreak: "break-word" }}
+                  >
+                    {l.label === "__email__" ? mail.label : l.label}
+                  </MUILink>
+                ))}
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
+        <Divider sx={{ my: 3 }} />
+        <Typography variant="caption" color="text.secondary">
+          © {new Date().getFullYear()} Kobieta na kole. Wszelkie prawa
+          zastrzeżone.
+        </Typography>
+      </Container>
+    </Box>
+  );
+};
 export default Footer;

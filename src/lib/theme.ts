@@ -25,9 +25,32 @@ let theme = createTheme({
   components: {
     MuiButton: {
       styleOverrides: {
-        root: { borderRadius: 999, paddingInline: 20 },
-        containedPrimary: { boxShadow: "none" },
-        outlinedPrimary: { borderWidth: 2, "&:hover": { borderWidth: 2 } },
+        // Jeden hover dla wszystkich przycisków: zmiana koloru zamiast przyciemnienia.
+        // Wypełnione przechodzą w beż tła, obrysowane wypełniają się swoim kolorem.
+        root: {
+          borderRadius: 999,
+          paddingInline: 20,
+          transition:
+            "background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease",
+        },
+        containedPrimary: {
+          boxShadow: "none",
+          "&:hover": {
+            backgroundColor: "#F5F2EB",
+            color: "#792B2D",
+            // obrys, żeby przycisk nie znikał na beżowym tle
+            boxShadow: "inset 0 0 0 2px #792B2D",
+          },
+        },
+        outlinedPrimary: {
+          borderWidth: 2,
+          "&:hover": {
+            borderWidth: 2,
+            backgroundColor: "#792B2D",
+            borderColor: "#792B2D",
+            color: "#FFFFFF",
+          },
+        },
       },
     },
     MuiCard: {

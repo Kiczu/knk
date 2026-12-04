@@ -43,7 +43,7 @@ const CareSection = () => (
       scrollMarginTop: 96,
     }}
   >
-    <Container maxWidth="md">
+    <Container maxWidth="lg">
       <Typography variant="overline" color="secondary.main">
         Pielęgnacja
       </Typography>
