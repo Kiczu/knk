@@ -26,19 +26,20 @@ let theme = createTheme({
     MuiButton: {
       styleOverrides: {
         // Jeden hover dla wszystkich przycisków: zmiana koloru zamiast przyciemnienia.
-        // Wypełnione przechodzą w oliwkowy, obrysowane wypełniają się swoim kolorem.
+        // Wypełnione przechodzą w beż tła, obrysowane wypełniają się swoim kolorem.
         root: {
           borderRadius: 999,
           paddingInline: 20,
           transition:
-            "background-color .25s ease, color .25s ease, border-color .25s ease",
+            "background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease",
         },
         containedPrimary: {
           boxShadow: "none",
           "&:hover": {
-            backgroundColor: "#A9A17A",
-            color: "#2F2F2F",
-            boxShadow: "none",
+            backgroundColor: "#F5F2EB",
+            color: "#792B2D",
+            // obrys, żeby przycisk nie znikał na beżowym tle
+            boxShadow: "inset 0 0 0 2px #792B2D",
           },
         },
         outlinedPrimary: {

@@ -46,7 +46,7 @@ const FollowSection = () => {
               width: { xs: "100%", sm: 220 },
               bgcolor: "#FFF",
               color: "primary.main",
-              "&:hover": { bgcolor: "#A9A17A", color: "#2F2F2F" },
+              "&:hover": { bgcolor: "#F5F2EB", color: "primary.main" },
             }}
           >
             Obserwuj
